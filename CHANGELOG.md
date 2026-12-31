@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0-alpha.4 — RAM provenance and process I/O correctness
+
+- Keep WMI configured speed and raw Speed fields separate without guessing units; show module identity, type and widths. Full gates SMBIOS memory speed units and extended fields by table version, preserving unavailable configured values.
+- Require two successful consecutive Windows process transfer counter samples and an exact creation identity; first samples, failed access, resets and reused identities stay unavailable. Distinguish genuine zero from unknown, show sample interval and cached status.
+- Query process transfer counters only in the existing on-demand Processes refresh; no new background timer, driver, privileged access or physical-disk attribution claim.
+- Validate exact selected process identity and query its executable path through the same limited-query handle. Task Manager opens the general tool; no automatic termination.
+- Tested on a functionally identical private candidate: 191 Lite / 239 Full locked host tests, both Windows x64 checks, seven dashboard fixture checks, native RAM provenance and controlled 256 KiB read/write transfer fixtures on one Windows system. Wrong process identity rejected; both editions exited cleanly. Actual installed SPD/live memory timings/effective clock and broad hardware support remain incomplete. No competitor or performance superiority claim.
+- Separate portable Windows x64 Lite and Full downloads, source and checksums; no Linux build or installer.
+
 ## 0.7.0-alpha.3 — storage health reliability
 
 - Show a wear estimate only when the relevant Windows reliability or native NVMe query reports a usable value; missing counters are unavailable, not zero. HDDs do not get an SSD wear estimate.
